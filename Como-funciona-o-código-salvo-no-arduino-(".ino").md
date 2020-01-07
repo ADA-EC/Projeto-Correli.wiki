@@ -1,4 +1,4 @@
-#Esboço do código
+# Esboço do código
 
 O código que descreveremos nesta página é o "Codigo_Sistema.ino", que se encontra na pasta "Codigo_Sistema".
 A função do código é permitir ao arduino processar corretamente os comandos que serão enviados pela interface gráfica e, consequentemente, fazer com que ele responda corretamente a esses comandos.  
