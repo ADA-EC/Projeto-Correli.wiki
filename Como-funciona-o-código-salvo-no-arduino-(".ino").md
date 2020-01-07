@@ -9,7 +9,7 @@ O código fundamenta-se em realizar 3 atividades:
     * Intervalo (de tempo ou de força) no qual os dados devem ser exibidos ao usuário;
     * Fundo de escala.
 
-2. Processar a tensão fornecida pelo conversor analógico-digital e calcular o equivalente em força dentro das margens do fundo de escala.
+2. Processar a tensão fornecida pelo conversor analógico-digital e calcular o equivalente em força considerando o fundo de escala.
 
 3. Enviar para a interface gráfica os dados obtidos.
  
