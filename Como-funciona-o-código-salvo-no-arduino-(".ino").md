@@ -13,7 +13,7 @@ O código fundamenta-se em realizar 3 atividades:
 
 3. Enviar para a interface gráfica os dados obtidos.
 
-# Descrição do código
+# Descrição do programa
 
 A fim de termos maior controle sobre o funcionamento do código, decidimos não utilizar a rotina "void loop()" disponível por padrão em arquivos ".ino". No lugar, usamos estruturas básicas de repetição, como "while()", em rotinas específicas, como "void modo_forca()" e "void modo_tempo()".
 
