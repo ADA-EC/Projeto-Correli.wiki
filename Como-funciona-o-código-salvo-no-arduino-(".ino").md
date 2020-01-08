@@ -15,13 +15,13 @@ O código fundamenta-se em realizar 3 atividades:
 
 # Descrição do programa
 
-A fim de termos maior controle sobre o funcionamento do código, decidimos não utilizar a rotina "void loop()" disponível por padrão em arquivos ".ino". No lugar, usamos estruturas básicas de repetição, como "while()", em rotinas específicas, como "void modo_forca()" e "void modo_tempo()".
-
 A seguir, apresentaremos uma descrição das principais funções (rotinas) do programa:
 
-* void setup(): Nesta rotina implementamos toda a estrutura geral do código, funcionando como uma "int main()" de um programa padrão da linguagem C. Aqui chamamos as funções que recebem os dados enviados pela interface gráfica - "void recebe_dados()" e "void converte_dados()" - de modo a criarmos e inicializarmos as variáveis locais e globais que nos interessam. Com base nesses dados, fazemos o programa funcionar no "modo força" ou no "modo tempo".
+* ***void setup()***: Nesta rotina implementamos toda a estrutura geral do código, funcionando como uma "int main()" de um programa padrão da linguagem C. Aqui chamamos as funções que recebem os dados enviados pela interface gráfica - "void recebe_dados()" e "void converte_dados()" - de modo a criarmos e inicializarmos as variáveis locais e globais que nos interessam. Com base nesses dados, fazemos o programa funcionar no "modo força" ou no "modo tempo".
 
-* void recebe_dados() e void converte_dados(): Essas rotinas recebem da interface gráfica o modo de operação, o intervalo (de força ou de tempo) no qual os dados devem ser exibidos ao usuário e o fundo de escala que será usado pelo programa.
+***OBS***: A fim de termos maior controle sobre o funcionamento do código, decidimos não utilizar a rotina "void loop()" disponível por padrão em arquivos ".ino". No lugar, usamos estruturas básicas de repetição, como "while()", em rotinas específicas, como "void modo_forca()" e "void modo_tempo()".
+
+* ***void recebe_dados()*** e ***void converte_dados()***: Essas rotinas recebem da interface gráfica o modo de operação, o intervalo (de força ou de tempo) no qual os dados devem ser exibidos ao usuário e o fundo de escala que será usado pelo programa.
  
 # Biblioteca <Adafruit_ADS1015.h>
 
