@@ -15,13 +15,21 @@ O código fundamenta-se em realizar 3 atividades:
 
 # Descrição do programa
 
-A seguir, apresentaremos uma descrição das principais funções (rotinas) do programa:
+A seguir, apresentaremos uma descrição das principais funções (rotinas) do programa. Uma maior detalhe da lógica computacional pode ser encontrada nos comentários dentro do próprio código. As funções foram apresentadas aqui na ordem em que se encontram em "Codigo_Sistema.ino".
 
-* ***void setup()***: Nesta rotina implementamos toda a estrutura geral do código, funcionando como uma "int main()" de um programa padrão da linguagem C. Aqui chamamos as funções que recebem os dados enviados pela interface gráfica - "void recebe_dados()" e "void converte_dados()" - de modo a criarmos e inicializarmos as variáveis locais e globais que nos interessam. Com base nesses dados, fazemos o programa funcionar no "modo força" ou no "modo tempo".
+**_OBS_**: Um detalhe importante é que a fim de termos maior controle sobre o funcionamento do código, decidimos não utilizar a rotina "void loop()" disponível por padrão em arquivos ".ino". No lugar, usamos estruturas básicas de repetição, como "while()", em rotinas específicas, como "void modo_forca()" e "void modo_tempo()".
 
-***OBS***: A fim de termos maior controle sobre o funcionamento do código, decidimos não utilizar a rotina "void loop()" disponível por padrão em arquivos ".ino". No lugar, usamos estruturas básicas de repetição, como "while()", em rotinas específicas, como "void modo_forca()" e "void modo_tempo()".
+* ***void setup()***: 
+   
+Nesta rotina implementamos toda a estrutura geral do código, funcionando como uma "int main()" de um programa padrão da linguagem C. Aqui chamamos as funções "void recebe_dados()" e "void converte_dados()", que recebem as configurações iniciais de funcionamento do programa - modo de operação, intervalo (de tempo ou de força) e fundo de escala - sendo que esses dados são enviadas pela interface gráfica para o arduino. Em seguida, fazemos o programa funcionar no "modo_força()" ou no "modo_tempo()" dependendo do modo operação selecionado pelo usuário.
 
-* ***void recebe_dados()*** e ***void converte_dados()***: Essas rotinas recebem da interface gráfica o modo de operação, o intervalo (de força ou de tempo) no qual os dados devem ser exibidos ao usuário e o fundo de escala que será usado pelo programa.
+* ***void recebe_dados()*** e ***void converte_dados()***: 
+    
+Essas rotinas recebem da interface gráfica o modo de operação, o intervalo (de força ou de tempo) no qual os dados devem ser exibidos ao usuário e o fundo de escala que será usado pelo programa.
+
+* ***void modo_tempo()*** e ***void modo_forca()***: 
+    
+Essas funções são as responsáveis por manter o programa em um loop de coleta e processamento dos dados advindos da prensa. Esse processo ocorrerá até que o usuário determine o fim do funcionamento do programa - o que é possível por meio da função "receber_parada()".
  
 # Biblioteca <Adafruit_ADS1015.h>
 
