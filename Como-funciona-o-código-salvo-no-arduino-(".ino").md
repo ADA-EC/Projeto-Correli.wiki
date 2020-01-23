@@ -13,6 +13,10 @@ O código fundamenta-se em realizar 3 atividades:
 
 3. Enviar para a interface gráfica os dados obtidos.
 
+###  **OBS:** Biblioteca <Adafruit_ADS1015.h>
+
+Como explicado no arquivo README.md, o projeto utiliza-se de um conversor analógico-digital (ADS1015) para receber os dados enviados pela prensa ao arduino. Para podermos utilizar os recursos do ADS1015, foi necessário importar a biblioteca "Adafruit ADS1X15 by Adafruit" para a IDE local. Para tanto, basta ir em Sketch>Incluir Biblioteca>Gerenciar Bibliotecas - ou pelo atalho Ctrl+Shift+I - e, em seguida, procurar e instalar a biblioteca em questão.
+
 # Descrição do programa
 
 A seguir, apresentaremos uma descrição das principais funções (rotinas) do programa. Uma maior detalhe da lógica computacional pode ser encontrada nos comentários dentro do próprio código. As funções foram apresentadas aqui na ordem em que se encontram em "Codigo_Sistema.ino".
@@ -30,10 +34,17 @@ Essas rotinas recebem da interface gráfica o modo de operação, o intervalo (d
 * ***void modo_tempo()*** e ***void modo_forca()***: 
     
 Essas funções são as responsáveis por manter o programa em um loop de coleta e processamento dos dados advindos da prensa. Esse processo ocorrerá até que o usuário determine o fim do funcionamento do programa - o que é possível por meio da função "receber_parada()".
- 
-# Biblioteca <Adafruit_ADS1015.h>
 
-Como explicado no arquivo README.md, o projeto utiliza-se de um conversor analógico-digital (ADS1015) para receber os dados enviados pela prensa ao arduino. Para podermos utilizar os recursos do ADS1015, foi necessário importar a biblioteca "Adafruit ADS1X15 by Adafruit" para a IDE local. Para tanto, basta ir em Sketch>Incluir Biblioteca>Gerenciar Bibliotecas - ou pelo atalho Ctrl+Shift+I - e, em seguida, procurar e instalar a biblioteca em questão.
+Dentro das duas funções mencionadas acima temos:
 
+* ***void calculoForca()***:
 
+Essa função recebe diretamente do conversor analógico digital os dados referentes à tensão recebida. A prensa trabalha com uma tensão que varia entre 0 V e 10 V, porém o arduino pode receber, no máximo, 5 V de tensão. Por isso, estabelecemos no circuito um divisor de tensão para que o arduino não fosse danificado. Em decorrência disso, consideramos que a tensão recebida efetivamente varia entre 0 V e 5 V. Considerando que o ADS1115 é de 16 bits, podemos calcular a tensão recebida da seguinte forma:
 
+                                                       5 V ----------- 2^(16)
+                                                    tensão ----------- valor_recebido
+Assim: tensão = (0,0000762939)x(valor_recebido)
+
+Para sabermos a tensão advinda da prensa, basta multiplicarmos o resultado obtido anteriormente por 2, pois no lugar de 5V teríamos 10 V.
+
+Além desses detalhes, devemos considerar o fundo de escala desejado pelo usuário. Para tanto, utilizamos a função __map_f()__. 
