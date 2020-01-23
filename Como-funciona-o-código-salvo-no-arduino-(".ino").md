@@ -41,8 +41,8 @@ Dentro das duas funções mencionadas acima temos:
 
 Essa função recebe diretamente do conversor analógico digital os dados referentes à tensão recebida. A prensa trabalha com uma tensão que varia entre 0 V e 10 V, porém o arduino pode receber, no máximo, 5 V de tensão. Por isso, estabelecemos no circuito um divisor de tensão para que o arduino não fosse danificado. Em decorrência disso, consideramos que a tensão recebida efetivamente varia entre 0 V e 5 V. Considerando que o ADS1115 é de 16 bits, podemos calcular a tensão recebida da seguinte forma:
 
-                                             5 V ----------- 2^(16)
-                                          tensão ----------- valor_recebido
+                                      5 V ----------- 2^(16)
+                                   tensão ----------- valor_recebido
 Assim: tensão = (0,0000762939)x(valor_recebido)
 
 Para sabermos a tensão advinda da prensa, basta multiplicarmos o resultado obtido anteriormente por 2, pois no lugar de 5V teríamos 10 V.
