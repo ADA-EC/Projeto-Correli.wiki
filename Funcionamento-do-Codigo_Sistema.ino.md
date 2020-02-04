@@ -15,7 +15,7 @@ O código fundamenta-se em realizar 3 atividades:
 
 ###  **OBS:** Biblioteca <Adafruit_ADS1015.h>
 
-Como explicado no arquivo README.md, o projeto utiliza-se de um conversor analógico-digital (ADS1015) para receber os dados enviados pela prensa ao arduino. Para podermos utilizar os recursos do ADS1015, foi necessário importar a biblioteca "Adafruit ADS1X15 by Adafruit" para a IDE local. Para tanto, basta ir em Sketch>Incluir Biblioteca>Gerenciar Bibliotecas - ou pelo atalho Ctrl+Shift+I - e, em seguida, procurar e instalar a biblioteca em questão.
+Como explicado no arquivo README.md, o projeto utiliza-se de um conversor analógico-digital (ADS1115) para receber os dados enviados pela prensa ao arduino. Para podermos utilizar os recursos do ADS1115, foi necessário importar a biblioteca "Adafruit ADS1X15 by Adafruit" para a IDE local. Para tanto, basta ir em Sketch>Incluir Biblioteca>Gerenciar Bibliotecas - ou pelo atalho Ctrl+Shift+I - e, em seguida, procurar e instalar a biblioteca em questão.
 
 # Descrição do programa
 
