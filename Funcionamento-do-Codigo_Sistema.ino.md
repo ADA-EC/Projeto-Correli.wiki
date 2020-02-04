@@ -19,7 +19,7 @@ Como explicado no arquivo README.md, o projeto utiliza-se de um conversor analó
 
 # Descrição do programa
 
-A seguir, apresentaremos uma descrição das principais funções (rotinas) do programa. Uma maior detalhe da lógica computacional pode ser encontrada nos comentários dentro do próprio código. As funções foram apresentadas aqui na ordem em que se encontram em "Codigo_Sistema.ino".
+A seguir, apresentaremos uma descrição das principais funções (rotinas) do programa. As funções foram apresentadas na ordem em que se encontram em "Codigo_Sistema.ino".
 
 **_OBS_**: Um detalhe importante é que a fim de termos maior controle sobre o funcionamento do código, decidimos não utilizar a rotina "void loop()" disponível por padrão em arquivos ".ino". No lugar, usamos estruturas básicas de repetição, como "while()", em rotinas específicas, como "void modo_forca()" e "void modo_tempo()".
 
