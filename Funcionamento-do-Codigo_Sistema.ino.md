@@ -53,4 +53,6 @@ Mais informações sobre a rotina map() no link: https://www.arduino.cc/referenc
 
 * ***void verificarTempo()*** e ***void verificarForca()***:
 
-Essas funções têm como papel principal controlar quando o Relé deverá ser acionado. Para tanto, verificam constantemente se o intervalo de tempo ou de força selecionado pelo usuário foi percorrido por completo. Além disso, as rotinas são as responsáveis por imprimir no serial do arduino os dados referentes à última medição antes do acionamento do Relé e à primeira depois do acionamento.
+Essas funções têm como papel principal controlar quando o Relé deverá ser acionado. Para tanto, verificam constantemente se o intervalo de tempo ou de força selecionado pelo usuário foi percorrido por completo. 
+
+Além disso, as rotinas são as responsáveis por imprimir no serial do arduino os dados referentes à última medição antes do acionamento do Relé e à primeira depois do acionamento. Por fim, os dados são mostrados ao usuário por meio da interface gráfica.
