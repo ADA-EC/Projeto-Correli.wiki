@@ -29,22 +29,28 @@ Nesta rotina implementamos toda a estrutura geral do código, funcionando como u
 
 * ***void recebe_dados()*** e ***void converte_dados()***: 
     
-Essas rotinas recebem da interface gráfica o modo de operação, o intervalo (de força ou de tempo) no qual os dados devem ser exibidos ao usuário e o fundo de escala que será usado pelo programa.
+Essas rotinas recebem da interface gráfica o modo de operação, o intervalo (de força ou de tempo) no qual os dados devem ser exibidos ao usuário e o fundo de escala que será usado pelo programa. Com base nesses dados, define o conteúdo das varáveis responsáveis por armazenar as informações.
 
 * ***void modo_tempo()*** e ***void modo_forca()***: 
     
 Essas funções são as responsáveis por manter o programa em um loop de coleta e processamento dos dados advindos da prensa. Esse processo ocorrerá até que o usuário determine o fim do funcionamento do programa - o que é possível por meio da função "receber_parada()".
 
-Dentro das duas funções mencionadas acima temos:
+Dentro das funções modo_tempo e modo_forca, temos:
 
 * ***void calculoForca()***:
 
-Essa função recebe diretamente do conversor analógico digital os dados referentes à tensão recebida. A prensa trabalha com uma tensão que varia entre 0 V e 10 V, porém o arduino pode receber, no máximo, 5 V de tensão. Por isso, estabelecemos no circuito um divisor de tensão para que o arduino não fosse danificado. Em decorrência disso, consideramos que a tensão recebida efetivamente varia entre 0 V e 5 V. Considerando que o ADS1115 é de 16 bits, podemos calcular a tensão recebida da seguinte forma:
+A rotina calculoForca tem o papel de receber os dados sobre a tensão vinda da prensa. Sabemos que a prensa trabalha com uma tensão que varia entre 0 V e 10 V, porém o arduino pode receber, no máximo, 5 V de tensão. Por isso, estabelecemos no circuito um divisor de tensão para que o arduino não fosse danificado. Em decorrência disso, temos que a tensão recebida efetivamente varia entre 0 V e 5 V. Considerando que o ADS1115 é de 16 bits, podemos calcular a tensão recebida da seguinte forma:
 
                                       5 V ----------- 2^(16)
                                    tensão ----------- valor_recebido
 Assim: tensão = (0,0000762939)x(valor_recebido)
 
-Para sabermos a tensão advinda da prensa, basta multiplicarmos o resultado obtido anteriormente por 2, pois no lugar de 5V teríamos 10 V.
+Para sabermos qual o valor da tensão advinda da prensa, basta multiplicarmos o resultado obtido anteriormente por 2, pois no lugar de 5V teríamos 10 V.
 
-Além desses detalhes, devemos considerar o fundo de escala desejado pelo usuário. Para tanto, utilizamos a função __map_f()__. 
+Além desses detalhes, devemos considerar o fundo de escala desejado pelo usuário. Para tanto, utilizamos a função __map_f()__, que é uma adaptação da função map() para números flutuantes.
+
+Mais informações sobre a rotina map() no link: https://www.arduino.cc/reference/pt/language/functions/math/map/
+
+* ***void verificarTempo()*** e ***void verificarForca()***:
+
+Essas funções têm como papel principal controlar quando o Relé deverá ser acionado. Para tanto, verificam constantemente se o intervalo de tempo ou de força selecionado pelo usuário foi percorrido por completo. Além disso, as rotinas são as responsáveis por imprimir no serial do arduino os dados referentes à última medição antes do acionamento do Relé e à primeira depois do acionamento.
